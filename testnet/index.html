@@ -110,7 +110,7 @@ footer{color:var(--mute);font:400 12px var(--mono);padding:40px 16px}
 import { BrowserProvider, JsonRpcProvider, Interface, AbiCoder, concat, hexlify, getBytes, parseEther, formatEther, isAddress, getAddress } from "https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.min.js";
 
 const HV = {"abi":[{"inputs":[{"internalType":"bytes32","name":"firstCommitment","type":"bytes32"}],"stateMutability":"payable","type":"constructor"},{"inputs":[],"name":"BadLength","type":"error"},{"inputs":[],"name":"BadSignature","type":"error"},{"inputs":[],"name":"CallFailed","type":"error"},{"inputs":[],"name":"WrongKey","type":"error"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"nonce","type":"uint256"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"value","type":"uint256"},{"indexed":false,"internalType":"bytes32","name":"nextCommitment","type":"bytes32"}],"name":"Executed","type":"event"},{"inputs":[],"name":"commitment","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"value","type":"uint256"},{"internalType":"bytes","name":"data","type":"bytes"},{"internalType":"bytes32","name":"nextCommitment","type":"bytes32"},{"internalType":"bytes","name":"pubkey","type":"bytes"},{"internalType":"bytes","name":"sig","type":"bytes"}],"name":"execute","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"value","type":"uint256"},{"internalType":"bytes","name":"data","type":"bytes"},{"internalType":"bytes32","name":"nextCommitment","type":"bytes32"}],"name":"messageFor","outputs":[{"internalType":"bytes","name":"","type":"bytes"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"nonce","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"stateMutability":"payable","type":"receive"}],"bytecode":"0x608060405260405161075f38038061075f8339810160408190526020916026565b5f55603c565b5f602082840312156035575f5ffd5b5051919050565b610716806100495f395ff3fe608060405260043610610041575f3560e01c80631303a4841461004c5780638b813ca614610073578063affed0e01461009f578063c25842b0146100b4575f5ffd5b3661004857005b5f5ffd5b348015610057575f5ffd5b506100605f5481565b6040519081526020015b60405180910390f35b34801561007e575f5ffd5b5061009261008d3660046104b4565b6100d5565b60405161006a9190610511565b3480156100aa575f5ffd5b5061006060015481565b3480156100bf575f5ffd5b506100d36100ce366004610546565b61015e565b005b60604630600154888888886040516100ee929190610609565b6040805191829003822060208301979097526bffffffffffffffffffffffff19606096871b81168383015260548301959095529290941b9092166074840152608883019190915260a882019290925260c8808201949094528151808203909401845260e801905250949350505050565b6140008314158061017157506120008114155b1561018f57604051635aed9cff60e01b815260040160405180910390fd5b5f54600285856040516101a3929190610609565b602060405180830381855afa1580156101be573d5f5f3e3d5ffd5b5050506040513d601f19601f820116820180604052508101906101e19190610618565b146101ff57604051630863c2c960e31b815260040160405180910390fd5b5f600261020f8b8b8b8b8b6100d5565b60405161021c919061062f565b602060405180830381855afa158015610237573d5f5f3e3d5ffd5b5050506040513d601f19601f8201168201806040525081019061025a9190610618565b90505f5b61010081101561036b575f6102748260ff610659565b83901c60011690505f81610289846002610672565b6102939190610689565b61029e906020610672565b90508781886102ae826020610689565b926102bb9392919061069c565b6102c4916106c3565b600287876102d3876020610672565b906102df886020610672565b6102ea906020610689565b926102f79392919061069c565b604051610305929190610609565b602060405180830381855afa158015610320573d5f5f3e3d5ffd5b5050506040513d601f19601f820116820180604052508101906103439190610618565b1461036157604051635cd5d23360e01b815260040160405180910390fd5b505060010161025e565b50600180545f88905590610380908290610689565b600155604080518b8152602081018990526001600160a01b038d169183917f68a11bba6ea960dfd8817ce7f33a9d6193b8c8c73165e98bc1b33121a523f2ae910160405180910390a35f8b6001600160a01b03168b8b8b6040516103e5929190610609565b5f6040518083038185875af1925050503d805f811461041f576040519150601f19603f3d011682016040523d82523d5f602084013e610424565b606091505b505090508061044657604051633204506f60e01b815260040160405180910390fd5b505050505050505050505050565b80356001600160a01b038116811461046a575f5ffd5b919050565b5f5f83601f84011261047f575f5ffd5b50813567ffffffffffffffff811115610496575f5ffd5b6020830191508360208285010111156104ad575f5ffd5b9250929050565b5f5f5f5f5f608086880312156104c8575f5ffd5b6104d186610454565b945060208601359350604086013567ffffffffffffffff8111156104f3575f5ffd5b6104ff8882890161046f565b96999598509660600135949350505050565b602081525f82518060208401528060208501604085015e5f604082850101526040601f19601f83011684010191505092915050565b5f5f5f5f5f5f5f5f5f60c08a8c03121561055e575f5ffd5b6105678a610454565b985060208a0135975060408a013567ffffffffffffffff811115610589575f5ffd5b6105958c828d0161046f565b90985096505060608a0135945060808a013567ffffffffffffffff8111156105bb575f5ffd5b6105c78c828d0161046f565b90955093505060a08a013567ffffffffffffffff8111156105e6575f5ffd5b6105f28c828d0161046f565b915080935050809150509295985092959850929598565b818382375f9101908152919050565b5f60208284031215610628575f5ffd5b5051919050565b5f82518060208501845e5f920191825250919050565b634e487b7160e01b5f52601160045260245ffd5b8181038181111561066c5761066c610645565b92915050565b808202811582820484141761066c5761066c610645565b8082018082111561066c5761066c610645565b5f5f858511156106aa575f5ffd5b838611156106b6575f5ffd5b5050820193919092039150565b8035602083101561066c575f19602084900360031b1b169291505056fea26469706673582212206e49798d227da2f80e9034b56dff0409dbe778401424ca6acd4362f0d5c9c49964736f6c634300081c0033"};
-const CHAIN = { id: 46630, hex: "0xb626", name: "Robinhood Chain Testnet", rpc: "https://rpc.testnet.chain.robinhood.com", explorer: "https://explorer.testnet.chain.robinhood.com" };
+const CHAIN = {"id": 46630, "hex": "0xb626", "name": "Robinhood Chain Testnet", "short": "testnet", "slug": "testnet", "testnet": true, "cap": null, "rpc": "https://rpc.testnet.chain.robinhood.com", "explorer": "https://explorer.testnet.chain.robinhood.com"};
 const iface = new Interface(HV.abi);
 const rpc = new JsonRpcProvider(CHAIN.rpc, CHAIN.id, { staticNetwork: true });
 const $ = (id) => document.getElementById(id);
@@ -180,7 +180,7 @@ $("bConnect").onclick = async () => {
     S.account = getAddress((await eth.request({ method: "eth_accounts" }))[0]);
     const bal = await rpc.getBalance(S.account);
     $("wInfo").innerHTML = "";
-    $("wInfo").append(Object.assign(document.createElement("div"), { innerHTML: `<b>account</b>${S.account}` }), Object.assign(document.createElement("div"), { innerHTML: `<b>balance</b>${formatEther(bal)} ETH (testnet)` }));
+    $("wInfo").append(Object.assign(document.createElement("div"), { innerHTML: `<b>account</b>${S.account}` }), Object.assign(document.createElement("div"), { innerHTML: `<b>balance</b>${formatEther(bal)} ETH${CHAIN.testnet ? " (testnet)" : ""}` }));
     eth.on?.("accountsChanged", () => location.reload()); eth.on?.("chainChanged", () => location.reload());
   } catch (e) { $("wInfo").innerHTML = `<span class="bad">${errText(e)}</span>`; }
   refresh();
@@ -203,13 +203,14 @@ $("fLoad").onchange = async (ev) => {
   try {
     const j = JSON.parse(await ev.target.files[0].text());
     const s = getBytes(j.seed); if (s.length !== 32) throw new Error("seed must be 32 bytes");
+    if (j.chainId && Number(j.chainId) !== CHAIN.id) throw new Error(`this backup is for chain ${j.chainId}, this page is chain ${CHAIN.id}`);
     await setSeed(s, j.vault && isAddress(j.vault) ? j.vault : null);
   } catch (e) { $("kInfo").innerHTML = `<span class="bad">Could not read backup: ${e.message}</span>`; }
 };
 function saveBackup() {
-  const body = JSON.stringify({ app: "hashlock-testnet", chainId: CHAIN.id, seed: hexlify(S.seed), vault: S.vault, note: "Secret. Anyone with this seed can move funds out of the vault." }, null, 2);
+  const body = JSON.stringify({ app: "hashlock-" + CHAIN.slug, chainId: CHAIN.id, seed: hexlify(S.seed), vault: S.vault, note: "Secret. Anyone with this seed can move funds out of the vault." }, null, 2);
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
-  a.download = S.vault ? `hashlock-testnet-${S.vault.slice(2, 8)}.json` : "hashlock-testnet-seed.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  a.download = S.vault ? `hashlock-${CHAIN.slug}-${S.vault.slice(2, 8)}.json` : `hashlock-${CHAIN.slug}-seed.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 $("bSave").onclick = saveBackup;
 
@@ -217,7 +218,7 @@ $("bSave").onclick = saveBackup;
 async function useVault(a) {
   S.vault = getAddress(a); $("iVault").value = S.vault;
   const [code, c, n, bal] = await Promise.all([rpc.getCode(S.vault), rpc.call({ to: S.vault, data: iface.encodeFunctionData("commitment") }), rpc.call({ to: S.vault, data: iface.encodeFunctionData("nonce") }).catch(() => "0x"), rpc.getBalance(S.vault)]);
-  if (code === "0x") { $("vInfo").innerHTML = '<span class="bad">No contract at this address on testnet.</span>'; S.vault = null; refresh(); return; }
+  if (code === "0x") { $("vInfo").innerHTML = '<span class="bad">No contract at this address on ' + CHAIN.short + '.</span>'; S.vault = null; refresh(); return; }
   const nonce = BigInt(n === "0x" ? 0 : n);
   $("vInfo").innerHTML = `<div><b>vault</b><a target="_blank" rel="noopener" href="${addr(S.vault)}">${S.vault}</a></div><div><b>balance</b>${formatEther(bal)} ETH</div><div><b>nonce</b>${nonce} (next key #${nonce})</div><div><b>commitment</b>${iface.decodeFunctionResult("commitment", c)[0]}</div>`;
   refresh();
@@ -251,6 +252,7 @@ $("bFund").onclick = async () => {
   const L = "fLog"; $(L).textContent = "";
   try {
     const value = parseEther($("iFund").value.trim() || "0"); if (value <= 0n) throw new Error("enter an amount");
+    if (CHAIN.cap && (await rpc.getBalance(S.vault)) + value > parseEther(CHAIN.cap)) throw new Error(`this page keeps a vault at or under ${CHAIN.cap} ETH: the contract is not audited`);
     log(L, `prepared: send exactly ${formatEther(value)} ETH to ${S.vault}`);
     const gas = await rpc.estimateGas({ from: S.account, to: S.vault, value });
     log(L, `simulated OK: ~${gas.toLocaleString("en-US")} gas`, "ok");
@@ -268,6 +270,7 @@ $("bExec").onclick = async () => {
   try {
     const to = $("iTo").value.trim(); if (!isAddress(to)) throw new Error("recipient is not an address");
     const value = parseEther($("iAmt").value.trim() || "0");
+    const pkey = `hl-signed:${CHAIN.id}:${S.vault}`;
     const nonce = Number(iface.decodeFunctionResult("nonce", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("nonce") }))[0]);
     const live = iface.decodeFunctionResult("commitment", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("commitment") }))[0];
     log(L, `vault nonce ${nonce}; deriving key #${nonce} and #${nonce + 1}…`);
@@ -276,6 +279,9 @@ $("bExec").onclick = async () => {
     log(L, "key matches the on-chain commitment", "ok");
     const callArgs = [getAddress(to), value, "0x", hexlify(next.commitment)];
     const msg = iface.decodeFunctionResult("messageFor", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("messageFor", callArgs) }))[0];
+    // A one-time key must sign only one message. If a signed transfer for this key was already sent, only that exact one may be resent.
+    let prior = null; try { prior = JSON.parse(localStorage.getItem(pkey) || "null"); } catch {}
+    if (prior && prior.nonce === nonce && prior.msg !== msg) throw new Error(`key #${nonce} already signed a different transfer (${prior.to}, ${prior.amount} ETH) that was sent but has not landed. Resend that same transfer or wait for it; signing a second message with one key weakens it.`);
     const sig = await sign(k.sk, getBytes(msg));
     if (!(await verify(k.pk, getBytes(msg), sig))) throw new Error("local verify failed");
     log(L, `signed with key #${nonce} (8,192-byte signature), verified locally`, "ok");
@@ -286,8 +292,10 @@ $("bExec").onclick = async () => {
     log(L, `simulated OK: ~${gas.toLocaleString("en-US")} gas · ~${formatEther(gas * BigInt(price))} ETH · calldata ${getBytes(data).length.toLocaleString("en-US")} bytes`, "ok");
     log(L, "confirm in your wallet… (it pays gas only; the hash signature authorises the transfer)");
     const sent = await (await S.wallet.getSigner()).sendTransaction({ to: S.vault, data, gasLimit: gas * 12n / 10n });
+    try { localStorage.setItem(pkey, JSON.stringify({ nonce, msg, to: getAddress(to), amount: formatEther(value) })); } catch {}
     linkLog(L, "tx " + sent.hash, tx(sent.hash));
     const r = await waitReceipt(sent.hash, L);
+    if (r.status === 1) { try { localStorage.removeItem(pkey); } catch {} }
     if (r.status !== 1) { log(L, `Reverted on chain. Key #${nonce} was published but not rotated: treat this vault as unsafe and move to a new one.`, "bad"); return; }
     await feeLine(r, L);
     log(L, `key #${nonce} is now spent; vault expects key #${nonce + 1}`, "ok");

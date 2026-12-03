@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mainnet · Hashlock</title>
+<meta name="description" content="The draft Hashlock vault on Robinhood Chain mainnet. Experimental, not audited, small amounts only.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hashlock.dev/mainnet/">
+<meta name="theme-color" content="#11161c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eceee9; --sheet:#f7f8f4; --ink:#11161c; --mute:#4c5560; --rule:#c9cdc5; --rule2:#a9aea5;
+  --cobalt:#2741c9; --cobalt-soft:rgba(39,65,201,.10); --spent:#b96512; --ok:#1f7a4a; --bad:#b3261e;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1216; --sheet:#141a20; --ink:#e7eae4; --mute:#9aa3ab; --rule:#29313a; --rule2:#3a444e;
+  --cobalt:#93a4ff; --cobalt-soft:rgba(147,164,255,.12); --spent:#e8a052; --ok:#58c48a; --bad:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1216; --sheet:#141a20; --ink:#e7eae4; --mute:#9aa3ab; --rule:#29313a; --rule2:#3a444e;
+  --cobalt:#93a4ff; --cobalt-soft:rgba(147,164,255,.12); --spent:#e8a052; --ok:#58c48a; --bad:#ff8a80; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+a{color:var(--cobalt)}
+.prev{background:var(--bad);color:#fff;font:500 12px var(--mono);letter-spacing:.06em;text-align:center;padding:7px 16px}
+header{border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:16px;padding-block:14px}
+.mark{display:flex;align-items:center;gap:10px;font:700 18px var(--display);letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.mark i{width:22px;height:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.mark i b{background:var(--ink);border-radius:1px}
+header .back{margin-left:auto;font:500 13px var(--mono);color:var(--mute)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,6vw,60px);line-height:1}
+h2{font-size:22px;line-height:1.2;display:flex;gap:12px;align-items:baseline}
+h2 span{font:500 12px var(--mono);color:var(--mute);letter-spacing:.14em}
+.lede{color:var(--mute);max-width:60ch;margin:14px 0 0}
+.step{background:var(--sheet);border:1px solid var(--rule);padding:22px;margin-top:18px}
+.step p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:500 13px var(--mono);padding:10px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+input{font:400 14px var(--mono);padding:9px 10px;border:1px solid var(--rule2);background:var(--paper);color:var(--ink);min-width:0;flex:1 1 220px}
+label{font:500 12px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;width:100%}
+.kv{font:400 13px/1.7 var(--mono);margin-top:12px;word-break:break-all}
+.kv b{font-weight:500;color:var(--mute);display:inline-block;min-width:120px}
+.log{font:400 12.5px/1.6 var(--mono);background:var(--paper);border:1px solid var(--rule);padding:10px 12px;margin-top:12px;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto}
+.log:empty{display:none}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--spent)}
+.seedbox{font:500 13px var(--mono);padding:10px;border:1px dashed var(--spent);margin-top:12px;word-break:break-all}
+footer{color:var(--mute);font:400 12px var(--mono);padding:40px 16px}
+</style>
+</head>
+<body>
+<div class="prev">MAINNET · EXPERIMENTAL · contract not audited · real ETH · keep 0.005 ETH or less in a vault</div>
+<header><div class="wrap"><a class="mark" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HASHLOCK</a><a class="back" href="/status">← Status</a></div></header>
+<main class="wrap">
+  <div style="padding:42px 0 6px">
+    <h1>Mainnet vault</h1>
+    <p class="lede">Deploy the draft vault from your own wallet, put ETH in it, then move it out with a one-time hash signature. Every step is simulated first. Your wallet only pays gas; the vault is opened by the hash key, which never leaves this page.</p>
+  </div>
+
+  <section class="step">
+    <h2><span>01</span>Wallet</h2>
+    <p>Connect a browser wallet. This page asks it to switch to Robinhood Chain mainnet (4663). This uses real ETH.</p>
+    <div class="row"><button id="bConnect">Connect wallet</button></div>
+    <div class="kv" id="wInfo"></div>
+  </section>
+
+  <section class="step">
+    <h2><span>02</span>Hash key seed</h2>
+    <p>32 random bytes made in this page. Every one-time key of your vault comes from it. Download the backup before you deploy: without it the vault can't be opened. It is never sent anywhere.</p>
+    <div class="row"><button id="bGen">New seed</button><button class="ghost" id="bLoad">Load backup file</button><input type="file" id="fLoad" accept=".json,application/json" hidden></div>
+    <div class="seedbox" id="seedBox" hidden></div>
+    <div class="row" id="seedRow" hidden><button class="ghost" id="bSave">Download backup</button></div>
+    <div class="kv" id="kInfo"></div>
+  </section>
+
+  <section class="step">
+    <h2><span>03</span>Deploy</h2>
+    <p>Creates your vault with key #0's commitment. Already deployed? Paste the vault address instead.</p>
+    <div class="row"><button id="bDeploy" disabled>Simulate &amp; deploy</button></div>
+    <div class="row"><input id="iVault" placeholder="0x… existing vault address"><button class="ghost" id="bUse">Use</button></div>
+    <div class="kv" id="vInfo"></div>
+    <div class="log" id="dLog"></div>
+  </section>
+
+  <section class="step">
+    <h2><span>04</span>Fund</h2>
+    <p>Send an exact amount of ETH from your wallet into the vault. This page refuses to bring a vault above 0.005 ETH while the contract is unaudited.</p>
+    <div class="row"><input id="iFund" placeholder="0.001" inputmode="decimal"><button id="bFund" disabled>Simulate &amp; send</button></div>
+    <div class="log" id="fLog"></div>
+  </section>
+
+  <section class="step">
+    <h2><span>05</span>Move funds with a hash signature</h2>
+    <p>Signs with the live key, names the next key, simulates, then your wallet submits it. After it lands the old key is dead on chain.</p>
+    <div class="row"><input id="iTo" placeholder="0x… recipient"><input id="iAmt" placeholder="0.0005" inputmode="decimal" style="flex:0 1 140px"><button id="bExec" disabled>Sign, simulate &amp; send</button></div>
+    <div class="log" id="eLog"></div>
+  </section>
+</main>
+<footer class="wrap">Contract source: <a href="https://github.com/hashlock-vault/hashlock/blob/main/contracts/HashlockVault.sol" target="_blank" rel="noopener">contracts/HashlockVault.sol</a> · compiled with solc 0.8.28, optimizer 200 runs, cancun.</footer>
+
+<script type="module">
+import { BrowserProvider, JsonRpcProvider, Interface, AbiCoder, concat, hexlify, getBytes, parseEther, formatEther, isAddress, getAddress } from "https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.min.js";
+
+const HV = {"abi":[{"inputs":[{"internalType":"bytes32","name":"firstCommitment","type":"bytes32"}],"stateMutability":"payable","type":"constructor"},{"inputs":[],"name":"BadLength","type":"error"},{"inputs":[],"name":"BadSignature","type":"error"},{"inputs":[],"name":"CallFailed","type":"error"},{"inputs":[],"name":"WrongKey","type":"error"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"nonce","type":"uint256"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"value","type":"uint256"},{"indexed":false,"internalType":"bytes32","name":"nextCommitment","type":"bytes32"}],"name":"Executed","type":"event"},{"inputs":[],"name":"commitment","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"value","type":"uint256"},{"internalType":"bytes","name":"data","type":"bytes"},{"internalType":"bytes32","name":"nextCommitment","type":"bytes32"},{"internalType":"bytes","name":"pubkey","type":"bytes"},{"internalType":"bytes","name":"sig","type":"bytes"}],"name":"execute","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"value","type":"uint256"},{"internalType":"bytes","name":"data","type":"bytes"},{"internalType":"bytes32","name":"nextCommitment","type":"bytes32"}],"name":"messageFor","outputs":[{"internalType":"bytes","name":"","type":"bytes"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"nonce","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"stateMutability":"payable","type":"receive"}],"bytecode":"0x608060405260405161075f38038061075f8339810160408190526020916026565b5f55603c565b5f602082840312156035575f5ffd5b5051919050565b610716806100495f395ff3fe608060405260043610610041575f3560e01c80631303a4841461004c5780638b813ca614610073578063affed0e01461009f578063c25842b0146100b4575f5ffd5b3661004857005b5f5ffd5b348015610057575f5ffd5b506100605f5481565b6040519081526020015b60405180910390f35b34801561007e575f5ffd5b5061009261008d3660046104b4565b6100d5565b60405161006a9190610511565b3480156100aa575f5ffd5b5061006060015481565b3480156100bf575f5ffd5b506100d36100ce366004610546565b61015e565b005b60604630600154888888886040516100ee929190610609565b6040805191829003822060208301979097526bffffffffffffffffffffffff19606096871b81168383015260548301959095529290941b9092166074840152608883019190915260a882019290925260c8808201949094528151808203909401845260e801905250949350505050565b6140008314158061017157506120008114155b1561018f57604051635aed9cff60e01b815260040160405180910390fd5b5f54600285856040516101a3929190610609565b602060405180830381855afa1580156101be573d5f5f3e3d5ffd5b5050506040513d601f19601f820116820180604052508101906101e19190610618565b146101ff57604051630863c2c960e31b815260040160405180910390fd5b5f600261020f8b8b8b8b8b6100d5565b60405161021c919061062f565b602060405180830381855afa158015610237573d5f5f3e3d5ffd5b5050506040513d601f19601f8201168201806040525081019061025a9190610618565b90505f5b61010081101561036b575f6102748260ff610659565b83901c60011690505f81610289846002610672565b6102939190610689565b61029e906020610672565b90508781886102ae826020610689565b926102bb9392919061069c565b6102c4916106c3565b600287876102d3876020610672565b906102df886020610672565b6102ea906020610689565b926102f79392919061069c565b604051610305929190610609565b602060405180830381855afa158015610320573d5f5f3e3d5ffd5b5050506040513d601f19601f820116820180604052508101906103439190610618565b1461036157604051635cd5d23360e01b815260040160405180910390fd5b505060010161025e565b50600180545f88905590610380908290610689565b600155604080518b8152602081018990526001600160a01b038d169183917f68a11bba6ea960dfd8817ce7f33a9d6193b8c8c73165e98bc1b33121a523f2ae910160405180910390a35f8b6001600160a01b03168b8b8b6040516103e5929190610609565b5f6040518083038185875af1925050503d805f811461041f576040519150601f19603f3d011682016040523d82523d5f602084013e610424565b606091505b505090508061044657604051633204506f60e01b815260040160405180910390fd5b505050505050505050505050565b80356001600160a01b038116811461046a575f5ffd5b919050565b5f5f83601f84011261047f575f5ffd5b50813567ffffffffffffffff811115610496575f5ffd5b6020830191508360208285010111156104ad575f5ffd5b9250929050565b5f5f5f5f5f608086880312156104c8575f5ffd5b6104d186610454565b945060208601359350604086013567ffffffffffffffff8111156104f3575f5ffd5b6104ff8882890161046f565b96999598509660600135949350505050565b602081525f82518060208401528060208501604085015e5f604082850101526040601f19601f83011684010191505092915050565b5f5f5f5f5f5f5f5f5f60c08a8c03121561055e575f5ffd5b6105678a610454565b985060208a0135975060408a013567ffffffffffffffff811115610589575f5ffd5b6105958c828d0161046f565b90985096505060608a0135945060808a013567ffffffffffffffff8111156105bb575f5ffd5b6105c78c828d0161046f565b90955093505060a08a013567ffffffffffffffff8111156105e6575f5ffd5b6105f28c828d0161046f565b915080935050809150509295985092959850929598565b818382375f9101908152919050565b5f60208284031215610628575f5ffd5b5051919050565b5f82518060208501845e5f920191825250919050565b634e487b7160e01b5f52601160045260245ffd5b8181038181111561066c5761066c610645565b92915050565b808202811582820484141761066c5761066c610645565b8082018082111561066c5761066c610645565b5f5f858511156106aa575f5ffd5b838611156106b6575f5ffd5b5050820193919092039150565b8035602083101561066c575f19602084900360031b1b169291505056fea26469706673582212206e49798d227da2f80e9034b56dff0409dbe778401424ca6acd4362f0d5c9c49964736f6c634300081c0033"};
+const CHAIN = {"id": 4663, "hex": "0x1237", "name": "Robinhood Chain", "short": "mainnet", "slug": "mainnet", "testnet": false, "cap": "0.005", "rpc": "https://rpc.mainnet.chain.robinhood.com", "explorer": "https://robinhoodchain.blockscout.com"};
+const iface = new Interface(HV.abi);
+const rpc = new JsonRpcProvider(CHAIN.rpc, CHAIN.id, { staticNetwork: true });
+const $ = (id) => document.getElementById(id);
+const S = { account: null, seed: null, vault: null, wallet: null };
+
+// ---- Lamport over SHA-256 (same as src/lamport.js) ----
+const subtle = crypto.subtle, N = 256, W = 32;
+const sha256 = async (b) => new Uint8Array(await subtle.digest("SHA-256", b));
+const bitAt = (d, i) => (d[i >> 3] >> (7 - (i & 7))) & 1;
+async function deriveKey(seed, index) {
+  const sk = new Uint8Array(2 * N * W), buf = new Uint8Array(38), dv = new DataView(buf.buffer);
+  buf.set(seed, 0); dv.setUint32(32, index >>> 0);
+  for (let j = 0; j < 2 * N; j++) { dv.setUint16(36, j); sk.set(await sha256(buf), j * W); }
+  const pk = new Uint8Array(2 * N * W);
+  for (let j = 0; j < 2 * N; j++) pk.set(await sha256(sk.subarray(j * W, j * W + W)), j * W);
+  return { sk, pk, commitment: await sha256(pk) };
+}
+async function sign(sk, msg) {
+  const h = await sha256(msg), sig = new Uint8Array(N * W);
+  for (let i = 0; i < N; i++) { const o = (2 * i + bitAt(h, i)) * W; sig.set(sk.subarray(o, o + W), i * W); }
+  return sig;
+}
+async function verify(pk, msg, sig) {
+  const h = await sha256(msg);
+  for (let i = 0; i < N; i++) { const o = (2 * i + bitAt(h, i)) * W, d = await sha256(sig.subarray(i * W, i * W + W)); for (let k = 0; k < W; k++) if (d[k] !== pk[o + k]) return false; }
+  return true;
+}
+
+// ---- helpers ----
+const log = (el, msg, cls = "") => { const s = document.createElement("div"); if (cls) s.className = cls; s.textContent = msg; $(el).appendChild(s); $(el).scrollTop = 1e9; };
+const tx = (h) => `${CHAIN.explorer}/tx/${h}`, addr = (a) => `${CHAIN.explorer}/address/${a}`;
+const linkLog = (el, label, href) => { const d = document.createElement("div"); const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = label; d.appendChild(a); $(el).appendChild(d); };
+function errText(e) {
+  const data = e?.data || e?.info?.error?.data || e?.error?.data;
+  if (typeof data === "string" && data.length >= 10) { try { return "reverted: " + iface.parseError(data).name; } catch {} }
+  return e?.shortMessage || e?.info?.error?.message || e?.message || String(e);
+}
+function refresh() {
+  $("bDeploy").disabled = !(S.account && S.seed);
+  $("bFund").disabled = !(S.account && S.vault);
+  $("bExec").disabled = !(S.account && S.vault && S.seed);
+}
+async function waitReceipt(hash, el) {
+  log(el, "waiting for the block…");
+  for (let i = 0; i < 120; i++) { const r = await rpc.getTransactionReceipt(hash); if (r) return r; await new Promise((r) => setTimeout(r, 1500)); }
+  throw new Error("no receipt after 3 minutes; check the explorer");
+}
+async function feeLine(r, el) {
+  const price = r.gasPrice ?? r.effectiveGasPrice ?? 0n, fee = r.gasUsed * price;
+  log(el, `gas used ${r.gasUsed.toLocaleString("en-US")} · price ${Number(price) / 1e9} gwei · fee ${formatEther(fee)} ETH`, "ok");
+}
+
+// ---- 01 wallet ----
+$("bConnect").onclick = async () => {
+  const eth = window.ethereum;
+  if (!eth) { $("wInfo").innerHTML = '<span class="bad">No browser wallet found. Open this page in a browser with a wallet extension.</span>'; return; }
+  try {
+    await eth.request({ method: "eth_requestAccounts" });
+    try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN.hex }] }); }
+    catch (e) {
+      if (e.code === 4902 || e?.data?.originalError?.code === 4902) await eth.request({ method: "wallet_addEthereumChain", params: [{ chainId: CHAIN.hex, chainName: CHAIN.name, rpcUrls: [CHAIN.rpc], nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, blockExplorerUrls: [CHAIN.explorer] }] });
+      else throw e;
+    }
+    S.wallet = new BrowserProvider(eth);
+    const net = await S.wallet.getNetwork();
+    if (Number(net.chainId) !== CHAIN.id) throw new Error(`wallet is on chain ${net.chainId}, not ${CHAIN.id}`);
+    S.account = getAddress((await eth.request({ method: "eth_accounts" }))[0]);
+    const bal = await rpc.getBalance(S.account);
+    $("wInfo").innerHTML = "";
+    $("wInfo").append(Object.assign(document.createElement("div"), { innerHTML: `<b>account</b>${S.account}` }), Object.assign(document.createElement("div"), { innerHTML: `<b>balance</b>${formatEther(bal)} ETH${CHAIN.testnet ? " (testnet)" : ""}` }));
+    eth.on?.("accountsChanged", () => location.reload()); eth.on?.("chainChanged", () => location.reload());
+  } catch (e) { $("wInfo").innerHTML = `<span class="bad">${errText(e)}</span>`; }
+  refresh();
+};
+
+// ---- 02 seed ----
+async function setSeed(seed, vault) {
+  S.seed = seed;
+  $("seedBox").hidden = false; $("seedRow").hidden = false;
+  $("seedBox").textContent = "seed " + hexlify(seed) + "  · keep this secret";
+  $("kInfo").textContent = "deriving key #0…";
+  const k0 = await deriveKey(seed, 0);
+  $("kInfo").innerHTML = `<div><b>key #0 commit</b>${hexlify(k0.commitment)}</div>`;
+  if (vault) useVault(vault);
+  refresh();
+}
+$("bGen").onclick = () => { if (S.seed && !confirm("Replace the current seed? A vault made with it can't be opened without its backup.")) return; setSeed(crypto.getRandomValues(new Uint8Array(32))); };
+$("bLoad").onclick = () => $("fLoad").click();
+$("fLoad").onchange = async (ev) => {
+  try {
+    const j = JSON.parse(await ev.target.files[0].text());
+    const s = getBytes(j.seed); if (s.length !== 32) throw new Error("seed must be 32 bytes");
+    if (j.chainId && Number(j.chainId) !== CHAIN.id) throw new Error(`this backup is for chain ${j.chainId}, this page is chain ${CHAIN.id}`);
+    await setSeed(s, j.vault && isAddress(j.vault) ? j.vault : null);
+  } catch (e) { $("kInfo").innerHTML = `<span class="bad">Could not read backup: ${e.message}</span>`; }
+};
+function saveBackup() {
+  const body = JSON.stringify({ app: "hashlock-" + CHAIN.slug, chainId: CHAIN.id, seed: hexlify(S.seed), vault: S.vault, note: "Secret. Anyone with this seed can move funds out of the vault." }, null, 2);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+  a.download = S.vault ? `hashlock-${CHAIN.slug}-${S.vault.slice(2, 8)}.json` : `hashlock-${CHAIN.slug}-seed.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("bSave").onclick = saveBackup;
+
+// ---- 03 deploy ----
+async function useVault(a) {
+  S.vault = getAddress(a); $("iVault").value = S.vault;
+  const [code, c, n, bal] = await Promise.all([rpc.getCode(S.vault), rpc.call({ to: S.vault, data: iface.encodeFunctionData("commitment") }), rpc.call({ to: S.vault, data: iface.encodeFunctionData("nonce") }).catch(() => "0x"), rpc.getBalance(S.vault)]);
+  if (code === "0x") { $("vInfo").innerHTML = '<span class="bad">No contract at this address on ' + CHAIN.short + '.</span>'; S.vault = null; refresh(); return; }
+  const nonce = BigInt(n === "0x" ? 0 : n);
+  $("vInfo").innerHTML = `<div><b>vault</b><a target="_blank" rel="noopener" href="${addr(S.vault)}">${S.vault}</a></div><div><b>balance</b>${formatEther(bal)} ETH</div><div><b>nonce</b>${nonce} (next key #${nonce})</div><div><b>commitment</b>${iface.decodeFunctionResult("commitment", c)[0]}</div>`;
+  refresh();
+}
+$("bUse").onclick = () => { const v = $("iVault").value.trim(); if (!isAddress(v)) { $("vInfo").innerHTML = '<span class="bad">Not an address.</span>'; return; } useVault(v); };
+$("bDeploy").onclick = async () => {
+  const L = "dLog"; $(L).textContent = "";
+  try {
+    if (!confirm("Did you download the seed backup? Without it the vault can't be opened.")) return;
+    const k0 = await deriveKey(S.seed, 0);
+    const data = concat([HV.bytecode, AbiCoder.defaultAbiCoder().encode(["bytes32"], [hexlify(k0.commitment)])]);
+    log(L, `prepared: create HashlockVault, constructor commitment ${hexlify(k0.commitment)}`);
+    const gas = await rpc.estimateGas({ from: S.account, data });
+    const price = await rpc.send("eth_gasPrice", []);
+    log(L, `simulated OK: ~${gas.toLocaleString("en-US")} gas · ~${formatEther(gas * BigInt(price))} ETH`, "ok");
+    log(L, "confirm in your wallet…");
+    const signer = await S.wallet.getSigner();
+    const sent = await signer.sendTransaction({ data, gasLimit: gas * 12n / 10n });
+    linkLog(L, "tx " + sent.hash, tx(sent.hash));
+    const r = await waitReceipt(sent.hash, L);
+    if (r.status !== 1) throw new Error("deploy reverted");
+    await feeLine(r, L);
+    log(L, "vault deployed at " + r.contractAddress, "ok");
+    await useVault(r.contractAddress);
+    log(L, "Download the backup again now: it also records the vault address.", "warn");
+  } catch (e) { log(L, errText(e), "bad"); }
+};
+
+// ---- 04 fund ----
+$("bFund").onclick = async () => {
+  const L = "fLog"; $(L).textContent = "";
+  try {
+    const value = parseEther($("iFund").value.trim() || "0"); if (value <= 0n) throw new Error("enter an amount");
+    if (CHAIN.cap && (await rpc.getBalance(S.vault)) + value > parseEther(CHAIN.cap)) throw new Error(`this page keeps a vault at or under ${CHAIN.cap} ETH: the contract is not audited`);
+    log(L, `prepared: send exactly ${formatEther(value)} ETH to ${S.vault}`);
+    const gas = await rpc.estimateGas({ from: S.account, to: S.vault, value });
+    log(L, `simulated OK: ~${gas.toLocaleString("en-US")} gas`, "ok");
+    log(L, "confirm in your wallet…");
+    const sent = await (await S.wallet.getSigner()).sendTransaction({ to: S.vault, value, gasLimit: gas * 12n / 10n });
+    linkLog(L, "tx " + sent.hash, tx(sent.hash));
+    const r = await waitReceipt(sent.hash, L); if (r.status !== 1) throw new Error("transfer reverted");
+    await feeLine(r, L); await useVault(S.vault);
+  } catch (e) { log(L, errText(e), "bad"); }
+};
+
+// ---- 05 execute ----
+$("bExec").onclick = async () => {
+  const L = "eLog"; $(L).textContent = "";
+  try {
+    const to = $("iTo").value.trim(); if (!isAddress(to)) throw new Error("recipient is not an address");
+    const value = parseEther($("iAmt").value.trim() || "0");
+    const pkey = `hl-signed:${CHAIN.id}:${S.vault}`;
+    const nonce = Number(iface.decodeFunctionResult("nonce", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("nonce") }))[0]);
+    const live = iface.decodeFunctionResult("commitment", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("commitment") }))[0];
+    log(L, `vault nonce ${nonce}; deriving key #${nonce} and #${nonce + 1}…`);
+    const k = await deriveKey(S.seed, nonce), next = await deriveKey(S.seed, nonce + 1);
+    if (hexlify(k.commitment) !== live) throw new Error(`key #${nonce} from this seed does not match the vault's commitment. Wrong seed or wrong vault.`);
+    log(L, "key matches the on-chain commitment", "ok");
+    const callArgs = [getAddress(to), value, "0x", hexlify(next.commitment)];
+    const msg = iface.decodeFunctionResult("messageFor", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("messageFor", callArgs) }))[0];
+    // A one-time key must sign only one message. If a signed transfer for this key was already sent, only that exact one may be resent.
+    let prior = null; try { prior = JSON.parse(localStorage.getItem(pkey) || "null"); } catch {}
+    if (prior && prior.nonce === nonce && prior.msg !== msg) throw new Error(`key #${nonce} already signed a different transfer (${prior.to}, ${prior.amount} ETH) that was sent but has not landed. Resend that same transfer or wait for it; signing a second message with one key weakens it.`);
+    const sig = await sign(k.sk, getBytes(msg));
+    if (!(await verify(k.pk, getBytes(msg), sig))) throw new Error("local verify failed");
+    log(L, `signed with key #${nonce} (8,192-byte signature), verified locally`, "ok");
+    const data = iface.encodeFunctionData("execute", [...callArgs, hexlify(k.pk), hexlify(sig)]);
+    await rpc.call({ from: S.account, to: S.vault, data });
+    const gas = await rpc.estimateGas({ from: S.account, to: S.vault, data });
+    const price = await rpc.send("eth_gasPrice", []);
+    log(L, `simulated OK: ~${gas.toLocaleString("en-US")} gas · ~${formatEther(gas * BigInt(price))} ETH · calldata ${getBytes(data).length.toLocaleString("en-US")} bytes`, "ok");
+    log(L, "confirm in your wallet… (it pays gas only; the hash signature authorises the transfer)");
+    const sent = await (await S.wallet.getSigner()).sendTransaction({ to: S.vault, data, gasLimit: gas * 12n / 10n });
+    try { localStorage.setItem(pkey, JSON.stringify({ nonce, msg, to: getAddress(to), amount: formatEther(value) })); } catch {}
+    linkLog(L, "tx " + sent.hash, tx(sent.hash));
+    const r = await waitReceipt(sent.hash, L);
+    if (r.status === 1) { try { localStorage.removeItem(pkey); } catch {} }
+    if (r.status !== 1) { log(L, `Reverted on chain. Key #${nonce} was published but not rotated: treat this vault as unsafe and move to a new one.`, "bad"); return; }
+    await feeLine(r, L);
+    log(L, `key #${nonce} is now spent; vault expects key #${nonce + 1}`, "ok");
+    await useVault(S.vault);
+  } catch (e) { log(L, errText(e), "bad"); }
+};
+</script>
+</body>
+</html>
