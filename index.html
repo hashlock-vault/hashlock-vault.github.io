@@ -22,6 +22,7 @@
 <meta name="twitter:description" content="A smart-contract vault on Robinhood Chain whose keys are hash-based one-time signatures. Built to resist a future quantum computer. Preview, nothing deployed yet.">
 <meta name="twitter:image" content="https://hashlock.dev/og.png">
 <link rel="me" href="https://github.com/hashlock-vault">
+<link rel="me" href="https://x.com/hashlock_dev">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -66,6 +67,8 @@ nav.links a:hover{color:var(--ink)}
 nav.links a.on{color:var(--ink)}
 nav.links a::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--cobalt);transform:scaleX(0);transform-origin:left;transition:transform .35s}
 nav.links a.on::after{transform:scaleX(1)}
+.soc{display:flex;gap:6px;margin-left:8px}.soc a{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--rule2);color:var(--ink);transition:border-color .2s,color .2s}.soc a:hover{border-color:var(--cobalt);color:var(--cobalt)}.soc svg{width:15px;height:15px;fill:currentColor}
+@media(max-width:820px){.soc{margin-left:auto}.soc+.mbtn{margin-left:8px}}
 .mbtn{display:none;margin-left:auto;font:500 13px var(--mono);background:none;border:1px solid var(--rule2);color:var(--ink);padding:7px 12px;cursor:pointer}
 .sheet{display:none;position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:19;background:var(--paper);border-bottom:1px solid var(--rule)}
 .sheet a{display:block;padding:13px max(16px,env(safe-area-inset-left,0px));font:500 15px var(--mono);color:var(--ink);text-decoration:none;border-top:1px solid var(--rule)}
@@ -203,13 +206,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="prev">Preview of a future project · placeholder name · nothing is deployed and there is no token yet</div>
+<div class="prev">Preview · nothing is deployed and there is no token yet</div>
 <header class="top"><div class="wrap">
 <a class="mark" href="#/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HASHLOCK</a>
 <nav class="links" id="nav"><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a></nav>
+<span class="soc"><a href="https://x.com/hashlock_dev" target="_blank" rel="noopener me" aria-label="Hashlock on X" title="@hashlock_dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></a><a href="https://github.com/hashlock-vault" target="_blank" rel="noopener me" aria-label="Hashlock on GitHub" title="github.com/hashlock-vault"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></a></span>
 <button class="mbtn" id="mbtn" type="button" aria-label="Menu">Menu</button>
 </div></header>
-<div class="sheet" id="sheet"><a href="#/" data-r="home">Home</a><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a></div>
+<div class="sheet" id="sheet"><a href="#/" data-r="home">Home</a><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a><a href="https://x.com/hashlock_dev" target="_blank" rel="noopener">X · @hashlock_dev</a><a href="https://github.com/hashlock-vault" target="_blank" rel="noopener">GitHub</a></div>
 
 <main>
 <!-- HOME -->
@@ -385,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 </main>
 
-<footer><div class="wrap"><span>HASHLOCK · preview build · placeholder name</span><span>The demo runs only in your browser. No keys are sent anywhere.</span></div></footer>
+<footer><div class="wrap"><span>HASHLOCK · preview build · <a href="https://x.com/hashlock_dev" rel="me">X @hashlock_dev</a> · <a href="https://github.com/hashlock-vault" rel="me">GitHub</a></span><span>The demo runs only in your browser. No keys are sent anywhere.</span></div></footer>
 
 <script>
 (() => {
