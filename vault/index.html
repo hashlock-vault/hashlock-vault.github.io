@@ -128,7 +128,10 @@ canvas.threads{position:absolute;inset:0;width:100%;height:100%;display:block;po
 .card:hover{background:var(--sheet)}.card:hover::before{transform:scaleX(1)}
 .card .n{font:500 12px var(--mono);color:var(--cobalt)}
 .card h3{margin:8px 0 8px}.card p{color:var(--mute);font-size:15px}
-.cards .card:nth-child(5){grid-column:span 2}@media(max-width:900px){.cards .card:nth-child(5){grid-column:auto}}
+.cards .card:nth-child(5){grid-column:span 2}
+.dcards{grid-template-columns:1fr 1fr}.dcards .card:nth-child(5){grid-column:auto}@media(max-width:560px){.dcards{grid-template-columns:1fr}}
+.card.warn::before{background:var(--bad)}.card.warn .n{color:var(--bad)}.card.okc .n{color:var(--ok)}.card.okc::before{background:var(--ok)}
+.need{margin-top:34px;display:grid;gap:10px;max-width:70ch}.need p{color:var(--mute)}.need b{color:var(--ink);font-weight:600}@media(max-width:900px){.cards .card:nth-child(5){grid-column:auto}}
 .card .go{display:inline-block;margin-top:14px;font:500 13px var(--mono);transition:transform .3s}.card:hover .go{transform:translateX(6px)}
 @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
 /* compare */
@@ -209,11 +212,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="prev">Experimental · the mainnet vault is unaudited · there is no token</div>
 <header class="top"><div class="wrap">
 <a class="mark" href="#/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HASHLOCK</a>
-<nav class="links" id="nav"><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a></nav>
+<nav class="links" id="nav"><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a><a href="#/deploy" data-r="deploy">Deploy</a></nav>
 <span class="soc"><a href="https://x.com/hashlock_dev" target="_blank" rel="noopener me" aria-label="Hashlock on X" title="@hashlock_dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></a><a href="https://github.com/hashlock-vault" target="_blank" rel="noopener me" aria-label="Hashlock on GitHub" title="github.com/hashlock-vault"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></a></span>
 <button class="mbtn" id="mbtn" type="button" aria-label="Menu">Menu</button>
 </div></header>
-<div class="sheet" id="sheet"><a href="#/" data-r="home">Home</a><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a><a href="https://x.com/hashlock_dev" target="_blank" rel="noopener">X · @hashlock_dev</a><a href="https://github.com/hashlock-vault" target="_blank" rel="noopener">GitHub</a></div>
+<div class="sheet" id="sheet"><a href="#/" data-r="home">Home</a><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a><a href="#/deploy" data-r="deploy">Deploy</a><a href="https://x.com/hashlock_dev" target="_blank" rel="noopener">X · @hashlock_dev</a><a href="https://github.com/hashlock-vault" target="_blank" rel="noopener">GitHub</a></div>
 
 <main>
 <!-- HOME -->
@@ -353,8 +356,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <tr><td class="k">Vault contract</td><td><span class="pill design">Draft, unaudited</span></td><td>Solidity vault in <a href="https://github.com/hashlock-vault/hashlock/blob/main/contracts/HashlockVault.sol" target="_blank" rel="noopener">contracts/HashlockVault.sol</a>. Verifies Lamport signatures with the SHA-256 precompile. 5 tests pass on a local EVM. Live at 0xF02C…6267 on <a href="https://robinhoodchain.blockscout.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">mainnet</a> and <a href="https://explorer.testnet.chain.robinhood.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">testnet</a>, same address on both. Not audited.</td></tr>
 <tr><td class="k">Gas cost</td><td><span class="pill work">Measured on mainnet</span></td><td>One transfer on Robinhood Chain mainnet used 856,766 gas, a fee of 0.0000175 ETH (<a href="https://robinhoodchain.blockscout.com/tx/0x72b431545a6d6fcb7845fb4f0989ad9cbbbbcbd6671212c1575bcfaaa92c4384" target="_blank" rel="noopener">tx</a>). On testnet the same transfer cost 37.6M gas, almost all of it L1 data (<a href="https://explorer.testnet.chain.robinhood.com/tx/0x0e02d6bae87287671fd16128128b35b3fc400404973c1af56fc2c84bfcb254bd" target="_blank" rel="noopener">tx</a>).</td></tr>
 <tr><td class="k">Recovery</td><td><span class="pill design">Designed</span></td><td>Encrypted backup of the key seed. Guardian-based recovery is not planned for the first version.</td></tr>
-<tr><td class="k">Testnet deploy</td><td><span class="pill work">Live on testnet</span></td><td>Vault <a href="https://explorer.testnet.chain.robinhood.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> deployed, funded and opened once with a hash signature. Key #0 is spent on chain; the vault now expects key #1. Testnet only, no real funds.</td></tr>
-<tr><td class="k">Mainnet vault</td><td><span class="pill work">Live, experimental</span></td><td>Vault <a href="https://robinhoodchain.blockscout.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> on Robinhood Chain mainnet, funded and opened once with a hash signature (<a href="https://robinhoodchain.blockscout.com/tx/0x72b431545a6d6fcb7845fb4f0989ad9cbbbbcbd6671212c1575bcfaaa92c4384" target="_blank" rel="noopener">tx</a>). Key #0 is spent; the vault expects key #1. Unaudited: our deploy page keeps it at 0.005 ETH or less.</td></tr>
+<tr><td class="k">Testnet deploy</td><td><span class="pill work">Live on testnet</span></td><td>Vault <a href="https://explorer.testnet.chain.robinhood.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> deployed, funded and opened once with a hash signature. Key #0 is spent on chain; the vault now expects key #1. Testnet only, no real funds. <a href="https://hashlock.dev/testnet/">Try it on testnet →</a></td></tr>
+<tr><td class="k">Mainnet vault</td><td><span class="pill work">Live, experimental</span></td><td>Vault <a href="https://robinhoodchain.blockscout.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> on Robinhood Chain mainnet, funded and opened once with a hash signature (<a href="https://robinhoodchain.blockscout.com/tx/0x72b431545a6d6fcb7845fb4f0989ad9cbbbbcbd6671212c1575bcfaaa92c4384" target="_blank" rel="noopener">tx</a>). Key #0 is spent; the vault expects key #1. Unaudited: our deploy page keeps it at 0.005 ETH or less. <a href="https://hashlock.dev/mainnet/">Open mainnet page →</a></td></tr>
 <tr><td class="k">Audit</td><td><span class="pill none">Not started</span></td><td>An independent review before real funds go in.</td></tr>
 </tbody></table></div>
 <div class="meter rv" id="meter"><i class="w" style="--d:0s"></i><i class="w" style="--d:.08s"></i><i class="w" style="--d:.16s"></i><i class="w" style="--d:.24s"></i><i class="w" style="--d:.32s"></i><i class="d" style="--d:.4s"></i><i class="d" style="--d:.48s"></i><i style="--d:.56s"></i></div>
@@ -385,7 +388,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </tbody></table></div>
 <div class="notice rv"><b>!</b><div><h3>There is no token. The mainnet vault is unaudited.</h3><p style="color:var(--mute);margin-top:6px">Hashlock is experimental. Our only contract is the vault at <a href="https://robinhoodchain.blockscout.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> on Robinhood Chain mainnet (and the same address on testnet). It is not audited; don't keep more in it than you can lose. Any token, ticker or other address that claims to be Hashlock is not ours. Any new contract will appear on this page first.</p></div></div>
 </div></section>
-<div class="wrap next"><a href="#/status">← Status</a><a href="#/">Back to home →</a></div>
+<div class="wrap next"><a href="#/status">← Status</a><a href="#/deploy">Next: Deploy →</a></div>
+</div>
+
+<!-- DEPLOY -->
+<div class="page" data-page="deploy" hidden>
+<div class="phead"><canvas class="threads" data-seed="67" data-n="512" data-px="0.64" data-knot="your wallet" data-cap="threads split by where you deploy" data-dest="Testnet|free test ETH · start here|ok|3;Mainnet|real ETH · unaudited · max 0.005|bad|1"></canvas><div class="wrap">
+<div class="eyebrow rv">06 · Deploy</div>
+<h1 class="rv" style="--d:.08s">Run a vault yourself.</h1>
+<p class="lede rv" style="--d:.16s">Two pages, one contract. Every step is simulated first and signed in your own wallet. Your hash-key seed is made in your browser and never leaves it.</p>
+</div></div>
+<section style="border-bottom:0"><div class="wrap">
+<div class="cards dcards rv">
+<a class="card okc" href="https://hashlock.dev/testnet/"><div class="n">Start here</div><h3>Testnet</h3><p>Robinhood Chain testnet (46630). Get free test ETH from the faucet, then deploy a vault, fund it and move funds out with a one-time hash signature. Nothing real is at stake.</p><span class="go">Open testnet →</span></a>
+<a class="card warn" href="https://hashlock.dev/mainnet/"><div class="n">Experimental · unaudited</div><h3>Mainnet</h3><p>Robinhood Chain mainnet (4663) with real ETH. The contract has not been audited, so the page keeps a vault at 0.005 ETH or less. Only put in what you can afford to lose.</p><span class="go">Open mainnet →</span></a>
+</div>
+<div class="need rv">
+<p><b>You need</b> a browser wallet with a little ETH for gas on the network you pick.</p>
+<p><b>Keep the seed backup file safe.</b> Lose it and the vault can't be opened. Anyone who gets it can empty the vault.</p>
+<p><b>One key, one signature.</b> The page reads the vault's nonce, signs with that key only, and refuses to sign a second transfer with a key that is already out.</p>
+</div>
+</div></section>
+<div class="wrap next"><a href="#/spec">← Spec</a><a href="#/">Back to home →</a></div>
 </div>
 
 </main>
@@ -567,7 +591,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   // ---------- router: each menu is its own page ----------
   const pages = [...document.querySelectorAll(".page")];
   const PATHMODE = /^https?:$/.test(location.protocol) && /(^|\.)hashlock\.dev$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-  const TITLES = { home: "Hashlock · Quantum-safe vault", why: "Why hashes · Hashlock", demo: "Try it · Hashlock", vault: "Vault · Hashlock", status: "Status · Hashlock", spec: "Spec · Hashlock" };
+  const TITLES = { home: "Hashlock · Quantum-safe vault", why: "Why hashes · Hashlock", demo: "Try it · Hashlock", vault: "Vault · Hashlock", status: "Status · Hashlock", spec: "Spec · Hashlock", deploy: "Deploy · Hashlock" };
   const go = () => {
     const r = (PATHMODE ? location.pathname.replace(/^\/+|\/+$/g, "") : location.hash.replace(/^#\/?/, "")) || "home";
     route = pages.some((p) => p.dataset.page === r) ? r : "home";
