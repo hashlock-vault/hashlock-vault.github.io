@@ -472,7 +472,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             y = base + (tgt - base) * e + Math.sin(u * o.f * 6.283 - tt * o.sp + o.ph) * o.amp * (box ? 0.5 * Math.sin(Math.PI * u) : 0.15 + e);
           }
           const ddx = x - mx, ddy = y - my;
-          if (ddx * ddx + ddy * ddy < 16900) { const d = Math.sqrt(ddx * ddx + ddy * ddy); y += (ddy >= 0 ? 1 : -1) * (1 - d / 130) * 28; }
+          if (ddx * ddx + ddy * ddy < 16900) { const d = Math.sqrt(ddx * ddx + ddy * ddy); const k_ = 1 - d / 130; y += (ddy / (Math.abs(ddy) + 24)) * k_ * k_ * 30; }
           if (k === 0) P.moveTo(x, y);
           else if (x < X) P.lineTo(x, y);
           else if (!crossed) { crossed = true; P.lineTo(x, y); Q.moveTo(x, y); }
