@@ -125,6 +125,7 @@ canvas.threads{position:absolute;inset:0;width:100%;height:100%;display:block;po
 .card:hover{background:var(--sheet)}.card:hover::before{transform:scaleX(1)}
 .card .n{font:500 12px var(--mono);color:var(--cobalt)}
 .card h3{margin:8px 0 8px}.card p{color:var(--mute);font-size:15px}
+.cards .card:nth-child(5){grid-column:span 2}@media(max-width:900px){.cards .card:nth-child(5){grid-column:auto}}
 .card .go{display:inline-block;margin-top:14px;font:500 13px var(--mono);transition:transform .3s}.card:hover .go{transform:translateX(6px)}
 @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
 /* compare */
@@ -205,10 +206,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="prev">Preview of a future project · placeholder name · nothing is deployed and there is no token yet</div>
 <header class="top"><div class="wrap">
 <a class="mark" href="#/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HASHLOCK</a>
-<nav class="links" id="nav"><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a><a href="#/faq" data-r="faq">FAQ</a></nav>
+<nav class="links" id="nav"><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a></nav>
 <button class="mbtn" id="mbtn" type="button" aria-label="Menu">Menu</button>
 </div></header>
-<div class="sheet" id="sheet"><a href="#/" data-r="home">Home</a><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a><a href="#/faq" data-r="faq">FAQ</a></div>
+<div class="sheet" id="sheet"><a href="#/" data-r="home">Home</a><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a></div>
 
 <main>
 <!-- HOME -->
@@ -248,7 +249,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <a class="card rv" style="--d:.12s" href="#/vault"><div class="n">03</div><h3>Vault</h3><p>Four steps, all checked on chain: create, sign, verify, rotate.</p><span class="go">See how →</span></a>
 <a class="card rv" href="#/status"><div class="n">04</div><h3>Status</h3><p>What's built, and what isn't. Nothing here is deployed.</p><span class="go">Check →</span></a>
 <a class="card rv" style="--d:.06s" href="#/spec"><div class="n">05</div><h3>Spec</h3><p>The numbers, plainly. Key sizes, signature size, security level.</p><span class="go">Open →</span></a>
-<a class="card rv" style="--d:.12s" href="#/faq"><div class="n">06</div><h3>FAQ</h3><p>Straight answers, starting with: does it use a quantum computer?</p><span class="go">Ask →</span></a>
 </div>
 </div></section>
 </div>
@@ -380,24 +380,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </tbody></table></div>
 <div class="notice rv"><b>!</b><div><h3>There is no contract and no token yet.</h3><p style="color:var(--mute);margin-top:6px">Hashlock is a preview. Any address or ticker that claims to be Hashlock today is not ours. When something is deployed, its address will appear on this page first.</p></div></div>
 </div></section>
-<div class="wrap next"><a href="#/status">← Status</a><a href="#/faq">Next: FAQ →</a></div>
+<div class="wrap next"><a href="#/status">← Status</a><a href="#/">Back to home →</a></div>
 </div>
 
-<!-- FAQ -->
-<div class="page faq" data-page="faq" hidden>
-<div class="phead"><canvas class="threads" data-seed="71" data-n="512" data-px="0.7" data-cap="512 threads · one key"></canvas><div class="wrap">
-<div class="eyebrow rv">06 · Questions</div>
-<h1 class="rv" style="--d:.08s">Straight answers.</h1>
-</div></div>
-<section style="border-bottom:0"><div class="wrap rv">
-<details open><summary>Does Hashlock use a quantum computer?</summary><p>No. Hashlock runs on normal phones, laptops and blockchains. It is quantum-resistant: built so that a future quantum computer can't forge its signatures. It is not quantum technology and it isn't powered by one.</p></details>
-<details><summary>Is a quantum computer a real threat today?</summary><p>No machine today can break secp256k1. The point is that funds sitting in a vault for years shouldn't depend on that staying true.</p></details>
-<details><summary>Why one-time keys?</summary><p>A Lamport signature reveals half of the secret values. Signing a second message with the same key reveals more, and an attacker could mix them into a forgery. So each key signs once and the vault moves on.</p></details>
-<details><summary>Isn't it expensive?</summary><p>Signatures are large: about 8 KB plus the public key. That costs more gas than a normal transfer. We'll publish measured costs from testnet before asking anyone to use it.</p></details>
-<details><summary>What happens if I lose the keys?</summary><p>The browser makes an encrypted backup of the seed that rebuilds the whole ladder. Lose both and the vault can't be opened, by design.</p></details>
-</div></section>
-<div class="wrap next"><a href="#/spec">← Spec</a><a href="#/">Back to home →</a></div>
-</div>
 </main>
 
 <footer><div class="wrap"><span>HASHLOCK · preview build · placeholder name</span><span>The demo runs only in your browser. No keys are sent anywhere.</span></div></footer>
