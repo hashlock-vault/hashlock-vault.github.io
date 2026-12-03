@@ -339,25 +339,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <!-- STATUS -->
 <div class="page" data-page="status" hidden>
-<div class="phead"><canvas class="threads" data-seed="43" data-n="512" data-px="0.52" data-knot="Hashlock" data-cap="threads split by the status table below" data-dest="Works in this page|2 areas|ok|2;Designed|3 areas|cobalt|3;Not started|2 areas|mute|2"></canvas><div class="wrap">
+<div class="phead"><canvas class="threads" data-seed="43" data-n="512" data-px="0.52" data-knot="Hashlock" data-cap="threads split by the status table below" data-dest="Works in this page|2 areas|ok|2;In progress|3 areas|cobalt|3;Not started|2 areas|mute|2"></canvas><div class="wrap">
 <div class="eyebrow rv">04 · Status</div>
 <h1 class="rv" style="--d:.08s">What's built, and what isn't.</h1>
-<p class="lede rv" style="--d:.16s">Each area says what exists today and what has only been designed. Nothing here is deployed.</p>
+<p class="lede rv" style="--d:.16s">Each area says what exists today and what is still a draft. Nothing here is deployed.</p>
 </div></div>
 <section style="border-bottom:0"><div class="wrap">
 <div class="tbl rv"><table>
 <thead><tr><th>Area</th><th>Status</th><th>Scope</th></tr></thead>
 <tbody>
-<tr><td class="k">Browser signing</td><td><span class="pill work">Works on this page</span></td><td>Lamport keygen, sign and verify with WebCrypto SHA-256. One-time use enforced in the page.</td></tr>
+<tr><td class="k">Browser signing</td><td><span class="pill work">Works on this page</span></td><td>Lamport keygen, sign and verify with WebCrypto SHA-256. One-time use enforced in the page. Library in <a href="https://github.com/hashlock-vault/hashlock/blob/main/src/lamport.js" target="_blank" rel="noopener">src/lamport.js</a>, 7 tests.</td></tr>
 <tr><td class="k">Key ladder</td><td><span class="pill work">Works on this page</span></td><td>64 keys, each committed by a SHA-256 of its public key. Rotation shown on the home page.</td></tr>
-<tr><td class="k">Vault contract</td><td><span class="pill design">Designed</span></td><td>Solidity vault verifying Lamport signatures through the SHA-256 precompile. Not written to chain.</td></tr>
-<tr><td class="k">Gas cost</td><td><span class="pill design">To be measured</span></td><td>256 hashes plus an 8 KB signature per transfer. Real numbers come from testnet, not estimates.</td></tr>
+<tr><td class="k">Vault contract</td><td><span class="pill design">Draft, tested locally</span></td><td>Solidity vault in <a href="https://github.com/hashlock-vault/hashlock/blob/main/contracts/HashlockVault.sol" target="_blank" rel="noopener">contracts/HashlockVault.sol</a>. Verifies Lamport signatures with the SHA-256 precompile. 5 tests pass on a local EVM. Not deployed, not audited.</td></tr>
+<tr><td class="k">Gas cost</td><td><span class="pill design">Measured locally</span></td><td>About 465k execution gas per transfer, roughly 0.9–1.0M with calldata, on a local EVM. Fees on Robinhood Chain still to be measured on testnet.</td></tr>
 <tr><td class="k">Recovery</td><td><span class="pill design">Designed</span></td><td>Encrypted backup of the key seed. Guardian-based recovery is not planned for the first version.</td></tr>
 <tr><td class="k">Testnet deploy</td><td><span class="pill none">Not started</span></td><td>Deploy and test on a testnet before anything touches mainnet.</td></tr>
 <tr><td class="k">Audit</td><td><span class="pill none">Not started</span></td><td>An independent review before real funds go in.</td></tr>
 </tbody></table></div>
 <div class="meter rv" id="meter"><i class="w" style="--d:0s"></i><i class="w" style="--d:.1s"></i><i class="d" style="--d:.2s"></i><i class="d" style="--d:.3s"></i><i class="d" style="--d:.4s"></i><i style="--d:.5s"></i><i style="--d:.6s"></i></div>
-<div class="mlab"><span>2 of 7 working in this page</span><span>3 designed</span><span>2 not started</span></div>
+<div class="mlab"><span>2 of 7 working in this page</span><span>3 in progress</span><span>2 not started</span><span><a href="https://github.com/hashlock-vault/hashlock" target="_blank" rel="noopener">Code on GitHub →</a></span></div>
 </div></section>
 <div class="wrap next"><a href="#/vault">← Vault</a><a href="#/spec">Next: Spec →</a></div>
 </div>
@@ -382,7 +382,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <tr><td class="k">Keys per vault</td><td class="v">64 in the first ladder, extendable by a signed rotation</td></tr>
 <tr><td class="k">Network</td><td class="v">Robinhood Chain · chain id 4663</td></tr>
 </tbody></table></div>
-<div class="notice rv"><b>!</b><div><h3>There is no contract and no token yet.</h3><p style="color:var(--mute);margin-top:6px">Hashlock is a preview. Any address or ticker that claims to be Hashlock today is not ours. When something is deployed, its address will appear on this page first.</p></div></div>
+<div class="notice rv"><b>!</b><div><h3>There is no deployed contract and no token yet.</h3><p style="color:var(--mute);margin-top:6px">Hashlock is a preview. Any address or ticker that claims to be Hashlock today is not ours. When something is deployed, its address will appear on this page first.</p></div></div>
 </div></section>
 <div class="wrap next"><a href="#/status">← Status</a><a href="#/">Back to home →</a></div>
 </div>
