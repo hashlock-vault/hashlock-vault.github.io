@@ -129,6 +129,7 @@ canvas.threads{position:absolute;inset:0;width:100%;height:100%;display:block;po
 .card .n{font:500 12px var(--mono);color:var(--cobalt)}
 .card h3{margin:8px 0 8px}.card p{color:var(--mute);font-size:15px}
 .cards .card:nth-child(5){grid-column:span 2}
+.ca{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;padding:8px 10px;border:1px solid var(--ink);background:var(--paper);position:relative;max-width:100%}.ca .cal{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.ca .caa{font:500 13px var(--mono);color:var(--ink);word-break:break-all}.ca .cab{font:500 12px var(--mono);padding:5px 10px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
 .dcards{grid-template-columns:1fr 1fr}.dcards .card:nth-child(5){grid-column:auto}@media(max-width:560px){.dcards{grid-template-columns:1fr}}
 .card.warn::before{background:var(--bad)}.card.warn .n{color:var(--bad)}.card.okc .n{color:var(--ok)}.card.okc::before{background:var(--ok)}
 .need{margin-top:34px;display:grid;gap:10px;max-width:70ch}.need p{color:var(--mute)}.need b{color:var(--ink);font-weight:600}@media(max-width:900px){.cards .card:nth-child(5){grid-column:auto}}
@@ -223,6 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="page" data-page="home">
 <section class="hero"><canvas class="threads" data-seed="7" data-n="2048" data-px="0.56" data-knot="SHA-256" data-cap="2,048 threads · each one a SHA-256 hash · follow one to see where it ends up" data-dest="Vault contract|checks the 256 revealed secrets|cobalt|5;Retired|unused secrets die with the key|spent|4;Next key|its 32-byte commitment, stored on chain|ok|1"></canvas><div class="wrap"><div class="copy">
 <div class="eyebrow rv">Quantum-safe vault · Robinhood Chain</div>
+<div class="ca rv" style="--d:.04s"><span class="cal">HASHLOCK · official CA</span><a class="caa" href="https://robinhoodchain.blockscout.com/token/0x87434CB30c40Fcd7f04140D4c1903Ca20ac1D983" target="_blank" rel="noopener">0x87434CB30c40Fcd7f04140D4c1903Ca20ac1D983</a><button type="button" class="copytok cab" data-a="0x87434CB30c40Fcd7f04140D4c1903Ca20ac1D983">copy</button></div>
 <h1 class="rv" style="margin-top:18px;--d:.08s">A vault you open<br>with <em>hashes</em>, not curves.</h1>
 <p class="lede rv" style="--d:.16s">Hashlock is a smart-contract vault whose keys are hash-based one-time signatures. They don't rely on elliptic curves, so a future quantum computer can't forge them. Each key signs once and then retires. The vault's address never changes.</p>
 <div class="cta rv" style="--d:.24s"><a class="btn solid" href="#/demo">Sign something in your browser →</a><a class="btn" href="#/status">See what's built</a></div>
