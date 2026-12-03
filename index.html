@@ -565,16 +565,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   // ---------- router: each menu is its own page ----------
   const pages = [...document.querySelectorAll(".page")];
+  const PATHMODE = /^https?:$/.test(location.protocol) && /(^|\.)hashlock\.dev$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  const TITLES = { home: "Hashlock · Quantum-safe vault", why: "Why hashes · Hashlock", demo: "Try it · Hashlock", vault: "Vault · Hashlock", status: "Status · Hashlock", spec: "Spec · Hashlock" };
   const go = () => {
-    const r = location.hash.replace(/^#\/?/, "") || "home";
+    const r = (PATHMODE ? location.pathname.replace(/^\/+|\/+$/g, "") : location.hash.replace(/^#\/?/, "")) || "home";
     route = pages.some((p) => p.dataset.page === r) ? r : "home";
     pages.forEach((p) => (p.hidden = p.dataset.page !== route));
     document.querySelectorAll("[data-r]").forEach((a) => a.classList.toggle("on", a.dataset.r === route));
     document.body.classList.remove("mopen");
     scrollTo({ top: 0, behavior: "instant" });
     armReveal(pages.find((p) => p.dataset.page === route));
+    if (PATHMODE) document.title = TITLES[route];
   };
-  addEventListener("hashchange", go);
+  if (PATHMODE) {
+    // clean addresses: hashlock.dev/status instead of hashlock.dev/#/status
+    if (/^#\//.test(location.hash)) history.replaceState(null, "", "/" + location.hash.slice(2).replace(/^\/+|\/+$/g, ""));
+    document.querySelectorAll('a[href^="#/"]').forEach((a) => { const r = a.getAttribute("href").slice(2); a.setAttribute("href", "/" + r); a.dataset.nav = r; });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-nav]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); history.pushState(null, "", "/" + a.dataset.nav); go();
+    });
+    addEventListener("popstate", go);
+  } else addEventListener("hashchange", go);
   $("mbtn").onclick = () => document.body.classList.toggle("mopen");
   go();
 
