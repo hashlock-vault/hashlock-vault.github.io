@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hashlock · Quantum-safe vault</title>
-<meta name="description" content="A smart-contract vault on Robinhood Chain whose keys are hash-based one-time signatures. Built to resist a future quantum computer. Preview, testnet only.">
+<meta name="description" content="A smart-contract vault on Robinhood Chain whose keys are hash-based one-time signatures. Built to resist a future quantum computer. Experimental and unaudited. No token.">
 <link rel="canonical" href="https://hashlock.dev/vault/">
 <meta name="theme-color" content="#11161c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="Hashlock">
 <meta property="og:url" content="https://hashlock.dev/">
 <meta property="og:title" content="Hashlock · Quantum-safe vault">
-<meta property="og:description" content="A smart-contract vault on Robinhood Chain whose keys are hash-based one-time signatures. Built to resist a future quantum computer. Preview, testnet only.">
+<meta property="og:description" content="A smart-contract vault on Robinhood Chain whose keys are hash-based one-time signatures. Built to resist a future quantum computer. Experimental and unaudited. No token.">
 <meta property="og:image" content="https://hashlock.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hashlock · Quantum-safe vault">
-<meta name="twitter:description" content="A smart-contract vault on Robinhood Chain whose keys are hash-based one-time signatures. Built to resist a future quantum computer. Preview, testnet only.">
+<meta name="twitter:description" content="A smart-contract vault on Robinhood Chain whose keys are hash-based one-time signatures. Built to resist a future quantum computer. Experimental and unaudited. No token.">
 <meta name="twitter:image" content="https://hashlock.dev/og.png">
 <link rel="me" href="https://github.com/hashlock-vault">
 <link rel="me" href="https://x.com/hashlock_dev">
@@ -206,7 +206,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="prev">Preview · testnet only · nothing on mainnet and there is no token yet</div>
+<div class="prev">Experimental · the mainnet vault is unaudited · there is no token</div>
 <header class="top"><div class="wrap">
 <a class="mark" href="#/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HASHLOCK</a>
 <nav class="links" id="nav"><a href="#/why" data-r="why">Why hashes</a><a href="#/demo" data-r="demo">Try it</a><a href="#/vault" data-r="vault">Vault</a><a href="#/status" data-r="status">Status</a><a href="#/spec" data-r="spec">Spec</a></nav>
@@ -251,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <a class="card rv" href="#/why"><div class="n">01</div><h3>Why hashes</h3><p>Today's wallets trust a curve. A big enough quantum computer breaks it.</p><span class="go">Read →</span></a>
 <a class="card rv" style="--d:.06s" href="#/demo"><div class="n">02</div><h3>Try it</h3><p>Make a key, sign, verify. A real Lamport signature in this page.</p><span class="go">Sign →</span></a>
 <a class="card rv" style="--d:.12s" href="#/vault"><div class="n">03</div><h3>Vault</h3><p>Four steps, all checked on chain: create, sign, verify, rotate.</p><span class="go">See how →</span></a>
-<a class="card rv" href="#/status"><div class="n">04</div><h3>Status</h3><p>What's built, and what isn't. Nothing is on mainnet.</p><span class="go">Check →</span></a>
+<a class="card rv" href="#/status"><div class="n">04</div><h3>Status</h3><p>What's built, what's live, and what isn't.</p><span class="go">Check →</span></a>
 <a class="card rv" style="--d:.06s" href="#/spec"><div class="n">05</div><h3>Spec</h3><p>The numbers, plainly. Key sizes, signature size, security level.</p><span class="go">Open →</span></a>
 </div>
 </div></section>
@@ -339,10 +339,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <!-- STATUS -->
 <div class="page" data-page="status" hidden>
-<div class="phead"><canvas class="threads" data-seed="43" data-n="512" data-px="0.52" data-knot="Hashlock" data-cap="threads split by the status table below" data-dest="Working|3 areas|ok|3;In progress|3 areas|cobalt|3;Not started|1 area|mute|1"></canvas><div class="wrap">
+<div class="phead"><canvas class="threads" data-seed="43" data-n="512" data-px="0.52" data-knot="Hashlock" data-cap="threads split by the status table below" data-dest="Working|5 areas|ok|5;In progress|2 areas|cobalt|2;Not started|1 area|mute|1"></canvas><div class="wrap">
 <div class="eyebrow rv">04 · Status</div>
 <h1 class="rv" style="--d:.08s">What's built, and what isn't.</h1>
-<p class="lede rv" style="--d:.16s">Each area says what exists today and what is still a draft. One test vault runs on Robinhood Chain testnet; nothing is on mainnet.</p>
+<p class="lede rv" style="--d:.16s">Each area says what exists today and what is still a draft. One experimental, unaudited vault runs on Robinhood Chain mainnet, and one on testnet.</p>
 </div></div>
 <section style="border-bottom:0"><div class="wrap">
 <div class="tbl rv"><table>
@@ -350,14 +350,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <tbody>
 <tr><td class="k">Browser signing</td><td><span class="pill work">Works on this page</span></td><td>Lamport keygen, sign and verify with WebCrypto SHA-256. One-time use enforced in the page. Library in <a href="https://github.com/hashlock-vault/hashlock/blob/main/src/lamport.js" target="_blank" rel="noopener">src/lamport.js</a>, 7 tests.</td></tr>
 <tr><td class="k">Key ladder</td><td><span class="pill work">Works on this page</span></td><td>64 keys, each committed by a SHA-256 of its public key. Rotation shown on the home page.</td></tr>
-<tr><td class="k">Vault contract</td><td><span class="pill design">Draft, on testnet</span></td><td>Solidity vault in <a href="https://github.com/hashlock-vault/hashlock/blob/main/contracts/HashlockVault.sol" target="_blank" rel="noopener">contracts/HashlockVault.sol</a>. Verifies Lamport signatures with the SHA-256 precompile. 5 tests pass on a local EVM. Running on testnet at <a href="https://explorer.testnet.chain.robinhood.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a>. Not audited, not on mainnet.</td></tr>
-<tr><td class="k">Gas cost</td><td><span class="pill design">Measured on testnet</span></td><td>One transfer used 37.6M gas on Robinhood Chain testnet (<a href="https://explorer.testnet.chain.robinhood.com/tx/0x0e02d6bae87287671fd16128128b35b3fc400404973c1af56fc2c84bfcb254bd" target="_blank" rel="noopener">tx</a>): about 0.86M for execution and 36.7M for posting its 24.9 KB of key and signature to L1. Mainnet fees still to be measured.</td></tr>
+<tr><td class="k">Vault contract</td><td><span class="pill design">Draft, unaudited</span></td><td>Solidity vault in <a href="https://github.com/hashlock-vault/hashlock/blob/main/contracts/HashlockVault.sol" target="_blank" rel="noopener">contracts/HashlockVault.sol</a>. Verifies Lamport signatures with the SHA-256 precompile. 5 tests pass on a local EVM. Live at 0xF02C…6267 on <a href="https://robinhoodchain.blockscout.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">mainnet</a> and <a href="https://explorer.testnet.chain.robinhood.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">testnet</a>, same address on both. Not audited.</td></tr>
+<tr><td class="k">Gas cost</td><td><span class="pill work">Measured on mainnet</span></td><td>One transfer on Robinhood Chain mainnet used 856,766 gas, a fee of 0.0000175 ETH (<a href="https://robinhoodchain.blockscout.com/tx/0x72b431545a6d6fcb7845fb4f0989ad9cbbbbcbd6671212c1575bcfaaa92c4384" target="_blank" rel="noopener">tx</a>). On testnet the same transfer cost 37.6M gas, almost all of it L1 data (<a href="https://explorer.testnet.chain.robinhood.com/tx/0x0e02d6bae87287671fd16128128b35b3fc400404973c1af56fc2c84bfcb254bd" target="_blank" rel="noopener">tx</a>).</td></tr>
 <tr><td class="k">Recovery</td><td><span class="pill design">Designed</span></td><td>Encrypted backup of the key seed. Guardian-based recovery is not planned for the first version.</td></tr>
 <tr><td class="k">Testnet deploy</td><td><span class="pill work">Live on testnet</span></td><td>Vault <a href="https://explorer.testnet.chain.robinhood.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> deployed, funded and opened once with a hash signature. Key #0 is spent on chain; the vault now expects key #1. Testnet only, no real funds.</td></tr>
+<tr><td class="k">Mainnet vault</td><td><span class="pill work">Live, experimental</span></td><td>Vault <a href="https://robinhoodchain.blockscout.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> on Robinhood Chain mainnet, funded and opened once with a hash signature (<a href="https://robinhoodchain.blockscout.com/tx/0x72b431545a6d6fcb7845fb4f0989ad9cbbbbcbd6671212c1575bcfaaa92c4384" target="_blank" rel="noopener">tx</a>). Key #0 is spent; the vault expects key #1. Unaudited: our deploy page keeps it at 0.005 ETH or less.</td></tr>
 <tr><td class="k">Audit</td><td><span class="pill none">Not started</span></td><td>An independent review before real funds go in.</td></tr>
 </tbody></table></div>
-<div class="meter rv" id="meter"><i class="w" style="--d:0s"></i><i class="w" style="--d:.1s"></i><i class="w" style="--d:.2s"></i><i class="d" style="--d:.3s"></i><i class="d" style="--d:.4s"></i><i class="d" style="--d:.5s"></i><i style="--d:.6s"></i></div>
-<div class="mlab"><span>3 of 7 working</span><span>3 in progress</span><span>1 not started</span><span><a href="https://github.com/hashlock-vault/hashlock" target="_blank" rel="noopener">Code on GitHub →</a></span></div>
+<div class="meter rv" id="meter"><i class="w" style="--d:0s"></i><i class="w" style="--d:.08s"></i><i class="w" style="--d:.16s"></i><i class="w" style="--d:.24s"></i><i class="w" style="--d:.32s"></i><i class="d" style="--d:.4s"></i><i class="d" style="--d:.48s"></i><i style="--d:.56s"></i></div>
+<div class="mlab"><span>5 of 8 working</span><span>2 in progress</span><span>1 not started</span><span><a href="https://github.com/hashlock-vault/hashlock" target="_blank" rel="noopener">Code on GitHub →</a></span></div>
 </div></section>
 <div class="wrap next"><a href="#/vault">← Vault</a><a href="#/spec">Next: Spec →</a></div>
 </div>
@@ -382,14 +383,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <tr><td class="k">Keys per vault</td><td class="v">64 in the first ladder, extendable by a signed rotation</td></tr>
 <tr><td class="k">Network</td><td class="v">Robinhood Chain · chain id 4663</td></tr>
 </tbody></table></div>
-<div class="notice rv"><b>!</b><div><h3>There is no mainnet contract and no token yet.</h3><p style="color:var(--mute);margin-top:6px">Hashlock is a preview. The only contract we have deployed is a test vault on Robinhood Chain testnet, <a href="https://explorer.testnet.chain.robinhood.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a>. Any mainnet address or ticker that claims to be Hashlock today is not ours. When anything goes to mainnet, its address will appear on this page first.</p></div></div>
+<div class="notice rv"><b>!</b><div><h3>There is no token. The mainnet vault is unaudited.</h3><p style="color:var(--mute);margin-top:6px">Hashlock is experimental. Our only contract is the vault at <a href="https://robinhoodchain.blockscout.com/address/0xF02CbC91a09Db41BEF771d4537B43fF3F0496267" target="_blank" rel="noopener">0xF02C…6267</a> on Robinhood Chain mainnet (and the same address on testnet). It is not audited; don't keep more in it than you can lose. Any token, ticker or other address that claims to be Hashlock is not ours. Any new contract will appear on this page first.</p></div></div>
 </div></section>
 <div class="wrap next"><a href="#/status">← Status</a><a href="#/">Back to home →</a></div>
 </div>
 
 </main>
 
-<footer><div class="wrap"><span>HASHLOCK · preview build · <a href="https://x.com/hashlock_dev" rel="me">X @hashlock_dev</a> · <a href="https://github.com/hashlock-vault" rel="me">GitHub</a></span><span>The demo runs only in your browser. No keys are sent anywhere.</span></div></footer>
+<footer><div class="wrap"><span>HASHLOCK · experimental · <a href="https://x.com/hashlock_dev" rel="me">X @hashlock_dev</a> · <a href="https://github.com/hashlock-vault" rel="me">GitHub</a></span><span>The demo runs only in your browser. No keys are sent anywhere.</span></div></footer>
 
 <script>
 (() => {

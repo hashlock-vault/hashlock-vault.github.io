@@ -271,6 +271,8 @@ $("bExec").onclick = async () => {
     const to = $("iTo").value.trim(); if (!isAddress(to)) throw new Error("recipient is not an address");
     const value = parseEther($("iAmt").value.trim() || "0");
     const pkey = `hl-signed:${CHAIN.id}:${S.vault}`;
+    const vbal = await rpc.getBalance(S.vault);
+    if (vbal < value) throw new Error(`the vault holds ${formatEther(vbal)} ETH, less than ${formatEther(value)}. Fund it first (step 04). Nothing was signed.`);
     const nonce = Number(iface.decodeFunctionResult("nonce", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("nonce") }))[0]);
     const live = iface.decodeFunctionResult("commitment", await rpc.call({ to: S.vault, data: iface.encodeFunctionData("commitment") }))[0];
     log(L, `vault nonce ${nonce}; deriving key #${nonce} and #${nonce + 1}…`);
